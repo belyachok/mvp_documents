@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СЭД «Документ» | Корпоративная система электронного документооборота</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Страница входа -->
+        <div id="auth-section" class="auth-wrapper">
+            <div class="auth-container">
+                <div class="auth-brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h1>СЭД «Документ»</h1>
+                    <p>Система электронного документооборота</p>
+                </div>
+                
+                <div class="auth-card">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-auth="login">Вход</button>
+                        <button class="auth-tab" data-auth="register">Регистрация</button>
+                    </div>
+                    
+                    <div id="login-panel" class="auth-panel active">
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Имя пользователя</label>
+                                <input type="text" id="login-username" placeholder="Введите логин" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-lock"></i> Пароль</label>
+                                <input type="password" id="login-password" placeholder="Введите пароль">
+                            </div>
+                            <button type="submit" class="btn-auth">Войти в систему</button>
+                        </form>
+                    </div>
+                    
+                    <div id="register-panel" class="auth-panel">
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Имя пользователя</label>
+                                <input type="text" id="reg-username" placeholder="Введите логин">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="reg-email" placeholder="example@company.ru">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-lock"></i> Пароль</label>
+                                <input type="password" id="reg-password" placeholder="Введите пароль">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-lock"></i> Подтверждение пароля</label>
+                                <input type="password" id="reg-password2" placeholder="Повторите пароль">
+                            </div>
+                            <button type="submit" class="btn-auth">Зарегистрироваться</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="auth-footer">
+                    <p>© 2024 СЭД «Документ» | Защищённый документооборот</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное приложение -->
+        <div id="main-section" class="app-wrapper" style="display:none">
+            <!-- Боковое меню -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-file-signature"></i>
+                        <span>СЭД «Документ»</span>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item" data-tab="documents">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Мои документы</span>
+                        <span class="badge" id="docs-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="templates">
+                        <i class="fas fa-copy"></i>
+                        <span>Шаблоны</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="approvals">
+                        <i class="fas fa-check-double"></i>
+                        <span>На согласование</span>
+                        <span class="badge pending-badge" id="pending-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="upload">
+                        <i class="fas fa-upload"></i>
+                        <span>Загрузить документ</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="upload-template">
+                        <i class="fas fa-file-upload"></i>
+                        <span>Загрузить шаблон</span>
+                    </a>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="user-info-sidebar">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name-sidebar" id="sidebar-username"></span>
+                            <span class="user-role" id="sidebar-role"></span>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Выйти</span>
+                    </button>
+                </div>
+            </aside>
+            
+            <!-- Основной контент -->
+            <main class="main-content">
+                <div class="content-header">
+                    <h2 id="page-title">Мои документы</h2>
+                </div>
+                
+                <div class="content-body">
+                    <!-- Мои документы -->
+                    <div id="documents-tab" class="tab-pane active">
+                        <div class="documents-grid" id="documents-list">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Загрузка документов...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Шаблоны -->
+                    <div id="templates-tab" class="tab-pane">
+                        <div class="templates-grid" id="templates-list">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Загрузка шаблонов...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- На согласование -->
+                    <div id="approvals-tab" class="tab-pane">
+                        <div id="approvals-list" class="approvals-list"></div>
+                    </div>
+                    
+                    <div id="upload-tab" class="tab-pane">
+                        <div class="form-card">
+                            <h3><i class="fas fa-upload"></i> Загрузка документа</h3>
+                            <form id="upload-doc-form">
+                                <div class="form-group">
+                                    <label>Название документа</label>
+                                    <input type="text" id="doc-title" placeholder="Введите название документа">
+                                </div>
+                                <div class="form-group">
+                                    <label>Файл документа (DOCX)</label>
+                                    <div class="file-upload-area" id="file-upload-area">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Перетащите файл или нажмите для выбора</p>
+                                        <input type="file" id="doc-file" accept=".docx" hidden>
+                                    </div>
+                                    <!-- Блок для отображения выбранного файла -->
+                                    <div id="selected-file-info" class="selected-file-info" style="display: none;">
+                                        <i class="fas fa-file-word"></i>
+                                        <span id="selected-file-name"></span>
+                                        <span id="selected-file-size" class="file-size"></span>
+                                        <button type="button" onclick="clearSelectedFile()" class="clear-file-btn">&times;</button>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary" id="upload-btn" disabled>
+                                    <i class="fas fa-check"></i> Загрузить документ
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Загрузить шаблон -->
+                    <div id="upload-template-tab" class="tab-pane">
+                        <div class="form-card">
+                            <h3><i class="fas fa-file-upload"></i> Загрузка шаблона</h3>
+                            <form id="upload-template-form">
+                                <div class="form-group">
+                                    <label>Название шаблона</label>
+                                    <input type="text" id="template-title" placeholder="Введите название шаблона">
+                                </div>
+                                <div class="form-group">
+                                    <label>Файл шаблона (DOCX)</label>
+                                    <div class="file-upload-area" id="template-file-upload-area">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Перетащите файл или нажмите для выбора</p>
+                                        <input type="file" id="template-file" accept=".docx" hidden>
+                                    </div>
+                                    <div id="template-selected-file-info" class="selected-file-info" style="display: none;">
+                                        <i class="fas fa-file-word"></i>
+                                        <span id="template-selected-file-name"></span>
+                                        <span id="template-selected-file-size" class="file-size"></span>
+                                        <button type="button" onclick="clearTemplateSelectedFile()" class="clear-file-btn">&times;</button>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary" id="upload-template-btn" disabled>
+                                    <i class="fas fa-check"></i> Загрузить шаблон
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Модальное окно согласования -->
+    <div id="approval-modal" class="modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-list"></i> Согласование документа</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-doc-title" class="modal-doc-title"></p>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="approval-comment" rows="4" placeholder="Введите комментарий..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="submitApproval(false)" class="btn-reject" id="reject-btn">
+                    <i class="fas fa-times"></i> Отказать
+                </button>
+                <button onclick="submitRework()" class="btn-warning" id="rework-btn">
+                    <i class="fas fa-undo"></i> На доработку
+                </button>
+                                <button onclick="submitApproval(true)" class="btn-approve" id="approve-btn">
+                    <i class="fas fa-check"></i> Согласовать
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно просмотра документа -->
+<div id="view-modal" class="modal" style="display:none">
+    <div class="modal-container modal-large">
+        <div class="modal-header">
+            <h3><i class="fas fa-file-alt"></i> <span id="view-doc-title"></span></h3>
+            <button class="modal-close" onclick="closeViewModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="doc-info">
+                <span>Версия: <span id="view-doc-version"></span></span>
+                <span>Статус: <span id="view-doc-status"></span></span>
+            </div>
+            <div id="view-doc-content" class="document-viewer docx-viewer"></div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeViewModal()" class="btn-outline">Закрыть</button>
+            <button onclick="downloadFromView()" class="btn-primary"> Скачать</button>
+        </div>
+    </div>
+</div>
+    
+    <!-- Модальное окно уведомлений -->
+    <div id="toast-container"></div>
+    
+    <script src="/js/auth.js"></script>
+    <script src="/js/documents.js"></script>
+    <script src="/js/templates.js"></script>
+    <script src="/js/approvals.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
